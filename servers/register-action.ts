@@ -1,20 +1,29 @@
 'use server';
 
 import { db } from '@/drizzle';
-import { registration } from '@/db/schema';
+import { pesertaMahasiswa, pesertaUmkm } from '@/db/schema';
 import { PesertaSchema } from '@/validations/peserta';
 import { randomUUID } from 'crypto';
 
 export async function createRegistration(payload: PesertaSchema) {
-  const existingNim = await db.query.registration.findFirst({
-    where: { nim: { eq: Number(payload.nim) } },
-  });
+  const isUmkm = payload.tipePeserta === 'umkm';
 
-  const existingEmail = await db.query.registration.findFirst({
+  const existingEmailMahasiswa = await db.query.pesertaMahasiswa.findFirst({
     where: { email: { eq: payload.email } },
   });
 
-  if (existingNim || existingEmail) {
+  const existingEmailUmkm = await db.query.pesertaUmkm.findFirst({
+    where: { email: { eq: payload.email } },
+  });
+
+  const existingNim =
+    !isUmkm && payload.nim
+      ? await db.query.pesertaMahasiswa.findFirst({
+          where: { nim: { eq: payload.nim } },
+        })
+      : null;
+
+  if (existingNim || existingEmailMahasiswa || existingEmailUmkm) {
     return {
       success: false,
       message: 'Pendaftaran Gagal, NIM atau Email Sudah Terdaftar!',
@@ -30,18 +39,37 @@ export async function createRegistration(payload: PesertaSchema) {
       errors: parsed.error.flatten(),
     };
   }
+
   try {
-    await db.insert(registration).values({
-      nim: Number(parsed.data.nim),
-      email: parsed.data.email,
+    const common = {
       nama: parsed.data.nama,
-      fakultas: parsed.data.fakultas,
-      prodi: parsed.data.prodi as string,
+      email: parsed.data.email,
       isCheckedIn: false,
       qrCode: randomUUID(),
       createdAt: new Date(),
       checkedInAt: null,
-    });
+    };
+
+    if (parsed.data.tipePeserta === 'umkm') {
+      await db.insert(pesertaUmkm).values({
+        ...common,
+        bidang: parsed.data.bidang as string,
+        kota: parsed.data.kota as string,
+      });
+    } else {
+      const universitas =
+        parsed.data.universitas === 'Lainnya'
+          ? (parsed.data.universitasLainnya as string)
+          : (parsed.data.universitas as string);
+
+      await db.insert(pesertaMahasiswa).values({
+        ...common,
+        nim: parsed.data.nim as string,
+        universitas,
+        fakultas: parsed.data.fakultas as string,
+        prodi: parsed.data.prodi as string,
+      });
+    }
 
     return {
       success: true,

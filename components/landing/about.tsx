@@ -1,117 +1,133 @@
-'use client';
+"use client";
 
-import { Lightbulb, Users, Cpu, ArrowUpRight } from 'lucide-react';
+import {
+  Rocket,
+  GraduationCap,
+  Gift,
+  Handshake,
+  ArrowUpRight,
+} from "lucide-react";
 
 export function About() {
-  const features = [
+  const tujuanKegiatan = [
     {
-      title: 'Inspiring Speakers',
+      title: "Mengakselerasi Digitalisasi UMKM",
       description:
-        'Dapatkan insight, pengalaman, dan perspektif baru langsung dari para pembicara yang berbagi perjalanan serta pengalaman mereka di dunia teknologi.',
-      color: 'bg-[#5B8CFF]',
-      icon: Lightbulb,
+        "Memberikan pemahaman praktis dan solusi teknologi siap pakai (ekosistem SaaS & AI dari BisnisOn) bagi pelaku usaha mikro, kecil, dan menengah di Kota Cilegon agar efisien dan berdaya saing tinggi.",
+      color: "bg-[#5B8CFF]",
+      icon: Rocket,
     },
     {
-      title: 'Networking Session',
+      title: "Implementasi Luaran Akademik",
       description:
-        'Perluas koneksi dan temukan peluang kolaborasi bersama ratusan peserta yang memiliki ketertarikan dan semangat yang sama di bidang teknologi.',
-      color: 'bg-[#55E6A5]',
-      icon: Users,
+        "Memenuhi luaran (output) praktikal mata kuliah Technopreneurship Fakultas Ilmu Komputer Universitas Al-Khairiyah dalam melatih kapabilitas mahasiswa mengelola dan mengeksekusi proyek berbasis teknologi.",
+      color: "bg-[#55E6A5]",
+      icon: GraduationCap,
     },
     {
-      title: 'Latest Tech Trends',
+      title: "Pemberdayaan Modal Digital",
       description:
-        'Kenali perkembangan teknologi terbaru, mulai dari AI hingga Software Engineering, serta bagaimana inovasi tersebut diterapkan dalam dunia nyata.',
-      color: 'bg-[#FF8A3D]',
-      icon: Cpu,
+        "Menyediakan bantuan nyata berupa hibah modal teknologi (voucher pembuatan website toko online siap pakai) bagi pelaku usaha dan mahasiswa terpilih.",
+      color: "bg-[#FFE44D]",
+      icon: Gift,
+    },
+    {
+      title: "Membangun Ekosistem Kolaboratif",
+      description:
+        "Memfasilitasi sinergi strategis antara perguruan tinggi, dunia industri (PT BisnisOn Digital Solutions), dan pelaku ekonomi lokal.",
+      color: "bg-[#FF8A3D]",
+      icon: Handshake,
     },
   ];
 
   return (
     <section
-      id='tentang'
-      className='relative overflow-hidden border-b-4 border-black bg-white py-16 lg:py-24 select-none'
+      id="tentang"
+      className="relative overflow-hidden border-b-4 border-black bg-white py-16 lg:py-24 select-none"
     >
-      <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-        <div className='grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start'>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Summary */}
-          <div className='lg:col-span-5 flex flex-col justify-center'>
+          <div className="lg:col-span-5 flex flex-col justify-center">
             {/* Tag */}
-            <span className='w-fit border-2 border-black bg-[#FF6B9D] px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-black shadow-[2px_2px_0px_0px_#000] mb-6'>
+            <span className="w-fit border-2 border-black bg-[#FF6B9D] px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-black shadow-[2px_2px_0px_0px_#000] mb-6">
               SEKILAS SEMINAR
             </span>
 
             {/* Title */}
-            <h2 className='text-4xl sm:text-5xl font-black uppercase text-black tracking-tight leading-none'>
+            <h2 className="text-4xl sm:text-5xl font-black uppercase text-black tracking-tight leading-none">
               TENTANG SEMTIK
             </h2>
 
             {/* Description */}
-            <div className='mt-8 space-y-6 text-base sm:text-lg font-medium text-black leading-relaxed'>
+            <div className="mt-8 space-y-6 text-base sm:text-lg font-medium text-black leading-relaxed">
               <p>
                 <strong>
-                  SEMTIK (Seminar Nasional Teknik Informatika) 2026
-                </strong>{' '}
-                kembali hadir sebagai ruang untuk berbagi, berdiskusi, dan
-                terhubung dengan berbagai perspektif di dunia teknologi.
-                Menghadirkan pembicara dengan pengalaman di bidangnya, SEMTIK
-                menjadi tempat untuk mendapatkan insight langsung dari
-                perjalanan dan pengalaman mereka di dunia teknologi.
+                  SEMTIK (Seminar Nasional Teknik Informatika) 2026: Go Digital Forum
+                </strong>{" "}
+                hadir sebagai ruang strategis untuk menjembatani inovasi teknologi dengan
+                kebutuhan nyata dunia usaha. Menggabungkan perspektif akademisi dan praktisi industri,
+                SEMTIK menjadi wadah akselerasi transformasi digital di Kota Cilegon dan sekitarnya.
               </p>
 
-              <p className='border-l-4 border-black pl-4 bg-gray-50 py-2 pr-2'>
-                SEMTIK mengangkat berbagai topik seputar perkembangan teknologi,
-                mulai dari Artificial Intelligence, Software Engineering, hingga
-                inovasi digital yang terus berkembang. Bukan sekadar membahas
-                teknologi, tetapi juga bagaimana kita dapat memahami dan
-                mengimplementasikannya di dunia nyata.
+              <p className="border-l-4 border-black pl-4 bg-gray-50 py-2 pr-2">
+                Sebagai implementasi luaran praktikal mata kuliah Technopreneurship Fakultas
+                Ilmu Komputer Universitas Al-Khairiyah yang berkolaborasi dengan PT BisnisOn Digital Solutions,
+                acara ini memadukan literasi digital, adopsi teknologi terapan, dan bantuan modal nyata.
               </p>
 
               <p>
-                Melalui seminar dan diskusi interaktif, SEMTIK 2026 mengajak
-                peserta untuk memperluas wawasan, bertukar pengalaman, dan
-                membangun koneksi dengan sesama antusias teknologi. Karena
-                terkadang, satu insight dari sebuah cerita, satu diskusi, atau
-                satu koneksi dapat menjadi langkah baru dalam perjalanan kita di
-                dunia teknologi.
+                Melalui forum ini, peserta diajak untuk memperluas wawasan praktis,
+                memanfaatkan ekosistem SaaS & AI siap pakai, serta membangun jejaring
+                strategis guna menumbuhkan daya saing generasi muda dan pelaku UMKM lokal.
               </p>
             </div>
 
             {/* Bottom mini-banner */}
-            <div className='mt-8 border-4 border-black bg-[#FFE44D] p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden group'>
-              <div className='absolute top-2 right-2 text-black transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'>
-                <ArrowUpRight className='size-5' />
+            <div className="mt-8 border-4 border-black bg-[#FFE44D] p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden group">
+              <div className="absolute top-2 right-2 text-black transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="size-5" />
               </div>
-              <p className='font-mono text-xs font-bold text-black uppercase'>
+              <p className="font-mono text-xs font-bold text-black uppercase">
                 Tema SEMTIK 2026
               </p>
-              <p className='text-base sm:text-lg font-black text-black mt-1'>
-                &ldquo;Elevating Personal Skills Through AI Innovation&rdquo;
+              <p className="text-base sm:text-lg font-black text-black mt-1">
+                &ldquo;Solusi Go Digital Buat UMKM & Mahasiswa via BisnisOn:
+                Siap Survive & Kompetitif In This Economy&rdquo;
               </p>
             </div>
           </div>
 
-          {/* Right Column: Features List */}
-          <div className='lg:col-span-7 flex flex-col gap-6'>
-            {features.map((feat, idx) => {
-              const Icon = feat.icon;
+          {/* Right Column: Tujuan Kegiatan */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="border-4 border-black bg-white p-5 sm:p-6 shadow-[4px_4px_0px_0px_#000]">
+              <span className="w-fit border-2 border-black bg-neo-yellow px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-black shadow-[2px_2px_0px_0px_#000] inline-block mb-3">
+                TUJUAN KEGIATAN
+              </span>
+              <p className="text-base sm:text-lg font-bold text-black leading-snug">
+                Kegiatan <strong>SEMTIK 2026: Go Digital Forum</strong> ini diselenggarakan dengan tujuan untuk:
+              </p>
+            </div>
+
+            {tujuanKegiatan.map((item, idx) => {
+              const Icon = item.icon;
               return (
                 <div
                   key={idx}
-                  className={`neo-card-interactive ${feat.color} flex flex-col sm:flex-row items-start gap-4 p-6 sm:p-8 cursor-default`}
+                  className={`neo-card-interactive ${item.color} flex flex-col sm:flex-row items-start gap-4 p-6 sm:p-8 cursor-default`}
                 >
                   {/* Icon Block */}
-                  <div className='bg-white border-2 border-black p-3 shadow-[2px_2px_0px_0px_#000] shrink-0'>
-                    <Icon className='size-6 text-black' />
+                  <div className="bg-white border-2 border-black p-3 shadow-[2px_2px_0px_0px_#000] shrink-0">
+                    <Icon className="size-6 text-black" />
                   </div>
 
                   {/* Text Content */}
                   <div>
-                    <h3 className='text-xl sm:text-2xl font-black text-black uppercase tracking-tight'>
-                      {feat.title}
+                    <h3 className="text-xl sm:text-2xl font-black text-black uppercase tracking-tight">
+                      {item.title}
                     </h3>
-                    <p className='mt-2 text-sm sm:text-base font-bold text-black/90 leading-relaxed'>
-                      {feat.description}
+                    <p className="mt-2 text-sm sm:text-base font-bold text-black/90 leading-relaxed">
+                      {item.description}
                     </p>
                   </div>
                 </div>
