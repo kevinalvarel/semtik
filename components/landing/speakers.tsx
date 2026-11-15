@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FaGithub, FaLinkedin, FaTiktok } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaTiktok, FaInstagram } from "react-icons/fa6";
 import { Sparkles, Terminal, Flame, Code2 } from "lucide-react";
 import { Crosshair } from "../ui/crosshair";
 
@@ -20,6 +20,7 @@ interface Speaker {
   badgeColor: string; // e.g. bg-neo-green, bg-neo-orange
   photoBg: string; // Light pastel container tint
   socials: {
+    instagram?: string;
     linkedin?: string;
     github?: string;
     tiktok?: string;
@@ -43,7 +44,9 @@ const speakers: Speaker[] = [
     badgeColor: "bg-neo-green",
     photoBg: "bg-[#ECFDF5]",
     socials: {
-      linkedin: "https://www.linkedin.com/in/akmal-januar-pratama/",
+      linkedin: "https://id.linkedin.com/in/tamapreneur/en",
+      instagram:
+        "https://www.instagram.com/tamapreneur?dlrf=MTVkeTFuNnFwb3Znag==",
     },
   },
   {
@@ -230,6 +233,17 @@ export function Speakers() {
                         aria-label={`TikTok profil ${speaker.name}`}
                       >
                         <FaTiktok className="size-4" />
+                      </a>
+                    )}
+                    {speaker.socials.instagram && (
+                      <a
+                        href={speaker.socials.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="size-9 border-2 border-black bg-white text-black flex items-center justify-center hover:bg-neo-green hover:text-black shadow-[2px_2px_0px_0px_#000] hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                        aria-label={`Instagram profil ${speaker.name}`}
+                      >
+                        <FaInstagram className="size-4" />
                       </a>
                     )}
                   </div>
