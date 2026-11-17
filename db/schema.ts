@@ -14,6 +14,10 @@ export const pesertaMahasiswa = pgTable("peserta_mahasiswa", {
   nama: varchar("nama").notNull(),
   email: varchar("email").notNull().unique(),
 
+  jenisKehadiran: varchar("jenis_kehadiran", { length: 20 })
+    .default("offline")
+    .notNull(),
+
   universitas: text("universitas").notNull(),
   fakultas: varchar("fakultas").notNull(),
   prodi: varchar("prodi").notNull(),
@@ -49,6 +53,10 @@ export const pesertaUmkm = pgTable("peserta_umkm", {
 
   nama: text("nama").notNull(),
   email: text("email").notNull().unique(),
+
+  jenisKehadiran: varchar("jenis_kehadiran", { length: 20 })
+    .default("offline")
+    .notNull(),
 
   bidang: text("bidang").notNull(),
   kota: text("kota").notNull(),

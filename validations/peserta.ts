@@ -5,6 +5,7 @@ const requiredMessage = (field: string) => `${field} diperlukan`;
 export const PesertaSchema = z
   .object({
     tipePeserta: z.enum(["mahasiswa", "umkm"], "Tipe peserta diperlukan"),
+    jenisKehadiran: z.enum(["offline", "online"], "Jenis kehadiran diperlukan"),
     nim: z.string().optional(),
     email: z.email("Email tidak valid").max(50, "Email Terlalu Panjang"),
     nama: z

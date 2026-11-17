@@ -44,6 +44,7 @@ export async function createRegistration(payload: PesertaSchema) {
     const common = {
       nama: parsed.data.nama,
       email: parsed.data.email,
+      jenisKehadiran: parsed.data.jenisKehadiran,
       isCheckedIn: false,
       qrCode: randomUUID(),
       createdAt: new Date(),

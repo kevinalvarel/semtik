@@ -38,6 +38,7 @@ export function RegistForm({
     resolver: zodResolver(PesertaSchema),
     defaultValues: {
       tipePeserta: "mahasiswa",
+      jenisKehadiran: "offline",
       nim: "",
       email: "",
       nama: "",
@@ -53,6 +54,11 @@ export function RegistForm({
   const TIPE_PESERTA = [
     { value: "mahasiswa", label: "Mahasiswa" },
     { value: "umkm", label: "UMKM" },
+  ];
+
+  const JENIS_KEHADIRAN = [
+    { value: "offline", label: "Offline" },
+    { value: "online", label: "Online" },
   ];
 
   const faculties = [
@@ -107,6 +113,7 @@ export function RegistForm({
       toast.success("Berhasil Mendaftar");
       form.reset({
         tipePeserta: "mahasiswa",
+        jenisKehadiran: "offline",
         nim: "",
         email: "",
         nama: "",
@@ -175,6 +182,39 @@ export function RegistForm({
               </Select>
               <FieldDescription>
                 Pilih jenis peserta yang sesuai dengan Anda
+              </FieldDescription>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+        <Controller
+          control={form.control}
+          name="jenisKehadiran"
+          render={({ field, fieldState }) => (
+            <Field>
+              <FieldLabel htmlFor="jenisKehadiran">Jenis Kehadiran</FieldLabel>
+              <Select
+                items={JENIS_KEHADIRAN}
+                value={field.value}
+                onValueChange={field.onChange}
+              >
+                <SelectTrigger
+                  disabled={isLoading}
+                  id="jenisKehadiran"
+                  aria-invalid={fieldState.invalid}
+                >
+                  <SelectValue placeholder="Pilih Jenis Kehadiran" />
+                </SelectTrigger>
+                <SelectContent>
+                  {JENIS_KEHADIRAN.map((item, idx) => (
+                    <SelectItem key={idx} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FieldDescription>
+                Pilih jenis kehadiran yang Anda inginkan (Offline atau Online)
               </FieldDescription>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
