@@ -30,10 +30,10 @@ const sessions: Session[] = [
 
   {
     time: "10:30 - 12:00",
-    title: "HANDS ON: Build your First App with Antigravity CLI",
+    title: "Mengenal Ekosistem SaaS",
     speaker: "Muhammad Kevin Alvarel",
     description:
-      "Bangun aplikasi pertama kamu, dengan Antigravity CLI dan Gemini tanpa memiliki latar belakang Teknologi",
+      "Solusi Teknologi Efektif & Efisien untuk Akselerasi Produktivitas Mahasiswa dan UMKM.",
     color: "bg-neo-green",
   },
   {
