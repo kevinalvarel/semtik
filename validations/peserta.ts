@@ -28,7 +28,7 @@ export const PesertaSchema = z
           path: ["nim"],
           message: requiredMessage("NIM"),
         });
-      } else if (data.nim.trim().length > 10) {
+      } else if (data.nim.trim().length > 20) {
         ctx.addIssue({
           code: "custom",
           path: ["nim"],
