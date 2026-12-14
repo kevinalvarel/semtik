@@ -1,7 +1,15 @@
 "use client";
 
 import { Decoration } from "@/components/daftar-seminar/decoration";
-import { ArrowLeft, Check, Mail, Calendar, MapPin, Clock, ExternalLink } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Mail,
+  Calendar,
+  MapPin,
+  Clock,
+  ExternalLink,
+} from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";

@@ -7,6 +7,7 @@ interface Sponsor {
   name: string;
   image: string;
   color: string;
+  imageBg?: string;
 }
 
 const sponsors: Sponsor[] = [
@@ -19,6 +20,32 @@ const sponsors: Sponsor[] = [
     name: "Polres Cilegon",
     image: "/images/sponsor/polres.png",
     color: "hover:bg-[#55E6A5]",
+  },
+  {
+    name: "Agraphy.id",
+    image: "/images/sponsor/agraphy.png",
+    color: "hover:bg-[#5B8CFF]",
+    imageBg: "bg-black p-3 rounded-none",
+  },
+  {
+    name: "BAZNAS",
+    image: "/images/sponsor/baznas.png",
+    color: "hover:bg-[#55E6A5]",
+  },
+  {
+    name: "Link Productive",
+    image: "/images/sponsor/link-productive.png",
+    color: "hover:bg-[#FFE44D]",
+  },
+  {
+    name: "PCM",
+    image: "/images/sponsor/pcm.png",
+    color: "hover:bg-[#FF6B9D]",
+  },
+  {
+    name: "Universitas Al-Khairiyah",
+    image: "/images/sponsor/univ.png",
+    color: "hover:bg-[#FF8A3D]",
   },
 ];
 
@@ -42,22 +69,22 @@ export function Sponsors() {
         </div>
 
         {/* Sponsors Grid */}
-        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+        <div className="flex flex-wrap justify-center gap-6">
           {sponsors.map((sp) => (
             <div
               key={sp.name}
-              className={`flex flex-col items-center justify-center gap-4 border-4 border-black bg-white p-6 sm:p-8 text-center shadow-[4px_4px_0px_0px_#000] transition-all duration-150 hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_#000] cursor-default ${sp.color}`}
+              className={`flex w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] flex-col items-center justify-center gap-4 border-4 border-black bg-white p-6 text-center shadow-[4px_4px_0px_0px_#000] transition-all duration-150 hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_#000] cursor-default ${sp.color}`}
             >
-              <div className="relative h-28 w-full sm:h-32">
+              <div className={`relative h-28 w-full ${sp.imageBg ?? ""}`}>
                 <Image
                   src={sp.image}
                   alt={sp.name}
                   fill
-                  sizes="(max-width: 640px) 100vw, 320px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
                   className="object-contain"
                 />
               </div>
-              <span className="font-mono text-base sm:text-lg font-black uppercase tracking-tight text-black">
+              <span className="font-mono text-sm sm:text-base font-black uppercase tracking-tight text-black">
                 {sp.name}
               </span>
             </div>
